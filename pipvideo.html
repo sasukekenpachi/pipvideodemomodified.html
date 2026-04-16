@@ -13,20 +13,20 @@
         main { flex: 2.5; }
         aside { flex: 1; border-left: 1px solid #eee; padding-left: 20px; }
 
-        /* ARTICLE COMPONENTS */
         .category { font-family: Arial; font-weight: bold; color: #d32f2f; text-transform: uppercase; font-size: 14px; margin-bottom: 10px; display: block; }
         .headline { font-size: 38px; line-height: 1.1; font-weight: bold; color: #1a1a1a; margin-bottom: 15px; }
         .meta { font-family: Arial; font-size: 13px; color: #666; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 10px 0; margin-bottom: 25px; }
         .dropcap { float: left; font-size: 75px; line-height: 60px; padding-top: 4px; padding-right: 8px; font-weight: bold; color: #003366; }
 
-        /* VIDEO WIDGET & AUTO-PIP */
-        .video-wrapper { margin: 30px 0; background: #000; width: 100%; aspect-ratio: 16 / 9; transition: all 0.3s ease-in-out; }
+        /* VIDEO CONTAINER & PIP */
+        #video-sentinel { margin: 30px 0; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+        .video-wrapper { width: 100%; height: 100%; transition: all 0.3s ease-in-out; }
         #player { width: 100%; height: 100%; }
         
-        /* Floating window when scrolling */
+        /* Floating window class */
         .video-wrapper.floating {
             position: fixed; bottom: 20px; right: 20px;
-            width: 320px; z-index: 9999;
+            width: 320px; height: 180px; z-index: 9999;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             border: 2px solid #fff;
             animation: slideIn 0.4s ease-out;
@@ -34,14 +34,13 @@
 
         @keyframes slideIn { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-        /* MOVIE INFO CARD */
         .info-card { background: #f0f4f8; border: 1px solid #d1d9e0; padding: 20px; margin: 30px 0; font-family: Arial, sans-serif; font-size: 14px; }
         .info-card b { color: #555; display: inline-block; width: 100px; }
 
         @media (max-width: 768px) {
             .container { flex-direction: column; }
             aside { display: none; }
-            .video-wrapper.floating { width: 220px; }
+            .video-wrapper.floating { width: 220px; height: 124px; }
         }
     </style>
 </head>
@@ -57,13 +56,23 @@
         <h1 class="headline">‘Oru Durooha Saahacharyathil’ movie review: Falters after a glorious opening hour</h1>
         <div class="meta"><b>S.R. Praveen</b> | April 16, 2026 06:06 pm IST</div>
 
-        <p><span class="dropcap">A</span> precise sense of rhythm courses through the best of Ratheesh Balakrishnan Poduval’s works. Even when some jokes don’t land, we remain engrossed.</p>
+        <p><span class="dropcap">A</span> precise sense of rhythm courses through the best of Ratheesh Balakrishnan Poduval’s works. Like a raconteur in full flow, he packs the narrative with intriguing events and funny throwaway lines that hardly cause the attention to waver. Even when some of the jokes don’t land, we remain engrossed and go with the flow. Yet, when his rhythm falters, as it does in the last act of Oru Durooha Saahacharyathil, we sense it too.</p>
 
-        <div id="video-container" class="video-wrapper">
-            <div id="player"></div>
+        <div id="video-sentinel">
+            <div id="video-container" class="video-wrapper">
+                <div id="player"></div>
+            </div>
         </div>
 
-        <p>The most rewarding phases take place inside an isolated house located on the forest borders, during the interaction between two brothers.</p>
+        <p>One of the reasons perhaps for the film going off track is its shape-shifting narrative, with the sudden turn in character in the last act not fitting well with what had transpired. It almost feels like a copout rather than something that would evolve organically from the story.</p>
+        
+        <p>The most rewarding phases of Oru Durooha Saahacharyathil in its glorious opening hour take place inside an isolated house located on the forest borders, during the interaction between two brothers with a tragic past. Sethu (Kunchacko Boban), a health department employee, plans much of his day around his elder brother Madhu (Dileesh Pothan), a bedridden man who frequently has hallucinatory visions of his dead uncle.</p>
+
+        <p>The brothers are a study in contrast. Sethu is a timid man, hesitant to react even to the worst insults, while Madhu exhibits the energy and courage of his younger days, even when he is unable to move from the bed. It takes Sethu’s prospective bride, Mini (Sharanya Ramachandran), to lend him some courage to stand up for himself.</p>
+
+        <p>Parallel to their story happens the hunt for Maoists in the neighbouring forests, led by their cousin Armiyas (Chidambaram). It becomes the launchpad for the filmmaker to make some peripheral political commentary on encounter killings and the way governments handle dissidents.</p>
+
+        <p>When these two parallel tracks meet, things are initially quite smooth, especially the beautiful way the screenwriter uses the presence of a third individual in the brothers’ household. However, before long, things start to go downhill when the movie tries to replicate the inner workings of Sethu’s troubled brain on screen.</p>
 
         <div class="info-card">
             <div><b>Film:</b> Oru Durooha Saahacharytahil</div>
@@ -83,10 +92,9 @@
 <script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
-   let player;
+    let player;
     let isPlaying = false;
 
-    // 1. Initialize YouTube Player
     function onYouTubeIframeAPIReady() {
         player = new YT.Player('player', {
             height: '100%',
@@ -97,34 +105,29 @@
                 'enablejsapi': 1,
                 'modestbranding': 1,
                 'rel': 0,
-                // Automatically detect origin to fix "not loading" errors
                 'origin': window.location.origin 
             },
             events: {
-                'onStateChange': onPlayerStateChange,
-                'onError': onPlayerError // Added error handling to help you debug
+                'onStateChange': onPlayerStateChange
             }
         });
     }
 
-    function onPlayerError(e) {
-        console.error("YouTube API Error code:", e.data);
-        if(e.data == 150 || e.data == 101) {
-            alert("This video cannot be embedded here due to YouTube owner restrictions or invalid origin.");
-        }
-    }
-
     function onPlayerStateChange(event) {
         isPlaying = (event.data === YT.PlayerState.PLAYING);
+        // If user pauses, snap it back immediately
         if (!isPlaying) {
             document.getElementById('video-container').classList.remove('floating');
         }
     }
 
-    // 3. Handle Scroll (PiP Trigger)
+    // Observer logic: Watch the SENTINEL, toggle the WRAPPER
+    const sentinel = document.getElementById('video-sentinel');
     const videoContainer = document.getElementById('video-container');
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
+            // If the sentinel (original spot) is not visible and video is playing
             if (!entry.isIntersecting && isPlaying) {
                 videoContainer.classList.add('floating');
             } else {
@@ -133,8 +136,7 @@
         });
     }, { threshold: 0 });
 
-    observer.observe(videoContainer);
-    observer.observe(videoContainer);
+    observer.observe(sentinel);
 </script>
 
 </body>
