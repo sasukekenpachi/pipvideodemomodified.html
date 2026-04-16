@@ -21,7 +21,7 @@
 
         /* VIDEO WIDGET & AUTO-PIP */
         .video-wrapper { margin: 30px 0; background: #000; width: 100%; aspect-ratio: 16 / 9; transition: all 0.3s ease-in-out; }
-        video { width: 100%; height: 100%; display: block; }
+        #player { width: 100%; height: 100%; }
         
         /* Floating window when scrolling */
         .video-wrapper.floating {
@@ -60,13 +60,10 @@
         <p><span class="dropcap">A</span> precise sense of rhythm courses through the best of Ratheesh Balakrishnan Poduval’s works. Even when some jokes don’t land, we remain engrossed.</p>
 
         <div id="video-container" class="video-wrapper">
-            <video id="article-video" controls poster="https://via.placeholder.com/800x450/003366/FFFFFF?text=Movie+Trailer">
-                <source src="your-video-file.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+            <div id="player"></div>
         </div>
 
-        <p>The most rewarding phases take place inside an isolated house located on the forest borders, during the interaction between two brothers. Sethu (Kunchacko Boban) plans his day around his bedridden brother Madhu (Dileesh Pothan).</p>
+        <p>The most rewarding phases take place inside an isolated house located on the forest borders, during the interaction between two brothers.</p>
 
         <div class="info-card">
             <div><b>Film:</b> Oru Durooha Saahacharytahil</div>
@@ -83,15 +80,47 @@
     </aside>
 </div>
 
-<script>
-    const videoContainer = document.getElementById('video-container');
-    const video = document.getElementById('article-video');
+<script src="https://www.youtube.com/iframe_api"></script>
 
-    // 1. Detect when video is out of view
+<script>
+    let player;
+    let isPlaying = false;
+
+    // 1. Initialize YouTube Player
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            height: '100%',
+            width: '100%',
+            videoId: '-3RELj9UNyg', // Your Video ID
+            playerVars: {
+                'start': 191, // Start at 191 seconds as requested
+                'enablejsapi': 1,
+                'modestbranding': 1,
+                'rel': 0
+            },
+            events: {
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    // 2. Track Player State (Playing/Paused)
+    function onPlayerStateChange(event) {
+        // YT.PlayerState.PLAYING is 1
+        isPlaying = (event.data === 1);
+        
+        // Snap back to article if paused while floating
+        if (!isPlaying) {
+            document.getElementById('video-container').classList.remove('floating');
+        }
+    }
+
+    // 3. Handle Scroll (PiP Trigger)
+    const videoContainer = document.getElementById('video-container');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             // Logic: If NOT in view AND video is currently playing
-            if (!entry.isIntersecting && !video.paused && !video.ended) {
+            if (!entry.isIntersecting && isPlaying) {
                 videoContainer.classList.add('floating');
             } else {
                 videoContainer.classList.remove('floating');
@@ -100,13 +129,6 @@
     }, { threshold: 0 });
 
     observer.observe(videoContainer);
-
-    // 2. Snap back if user pauses while it is floating
-    video.addEventListener('pause', () => {
-        if (videoContainer.classList.contains('floating')) {
-            videoContainer.classList.remove('floating');
-        }
-    });
 </script>
 
 </body>
