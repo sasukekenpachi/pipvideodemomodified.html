@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oru Durooha Saahacharyathil Movie Review | The Hindu</title>
+    <style>
+        /* THE HINDU STYLE GUIDE */
+        body { font-family: 'Georgia', serif; line-height: 1.6; color: #333; margin: 0; background-color: #fff; }
+        header { background: #fff; text-align: center; padding: 20px 0; border-bottom: 4px solid #003366; position: sticky; top: 0; z-index: 1000; }
+        .logo { width: 250px; }
+        .container { max-width: 1100px; margin: 20px auto; display: flex; gap: 40px; padding: 0 20px; }
+        main { flex: 2.5; }
+        aside { flex: 1; border-left: 1px solid #eee; padding-left: 20px; }
+
+        /* ARTICLE COMPONENTS */
+        .category { font-family: Arial; font-weight: bold; color: #d32f2f; text-transform: uppercase; font-size: 14px; margin-bottom: 10px; display: block; }
+        .headline { font-size: 38px; line-height: 1.1; font-weight: bold; color: #1a1a1a; margin-bottom: 15px; }
+        .meta { font-family: Arial; font-size: 13px; color: #666; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 10px 0; margin-bottom: 25px; }
+        .dropcap { float: left; font-size: 75px; line-height: 60px; padding-top: 4px; padding-right: 8px; font-weight: bold; color: #003366; }
+
+        /* VIDEO WIDGET & AUTO-PIP */
+        .video-wrapper { margin: 30px 0; background: #000; width: 100%; aspect-ratio: 16 / 9; transition: all 0.3s ease-in-out; }
+        video { width: 100%; height: 100%; display: block; }
+        
+        /* Floating window when scrolling */
+        .video-wrapper.floating {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 320px; z-index: 9999;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid #fff;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* MOVIE INFO CARD */
+        .info-card { background: #f0f4f8; border: 1px solid #d1d9e0; padding: 20px; margin: 30px 0; font-family: Arial, sans-serif; font-size: 14px; }
+        .info-card b { color: #555; display: inline-block; width: 100px; }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            aside { display: none; }
+            .video-wrapper.floating { width: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://www.thehindu.com/theme/images/th-online/thehindu-logo.svg" alt="The Hindu" class="logo">
+</header>
+
+<div class="container">
+    <main>
+        <span class="category">Movie Review</span>
+        <h1 class="headline">‘Oru Durooha Saahacharyathil’ movie review: Falters after a glorious opening hour</h1>
+        <div class="meta"><b>S.R. Praveen</b> | April 16, 2026 06:06 pm IST</div>
+
+        <p><span class="dropcap">A</span> precise sense of rhythm courses through the best of Ratheesh Balakrishnan Poduval’s works. Even when some jokes don’t land, we remain engrossed.</p>
+
+        <div id="video-container" class="video-wrapper">
+            <video id="article-video" controls poster="https://via.placeholder.com/800x450/003366/FFFFFF?text=Movie+Trailer">
+                <source src="your-video-file.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <p>The most rewarding phases take place inside an isolated house located on the forest borders, during the interaction between two brothers. Sethu (Kunchacko Boban) plans his day around his bedridden brother Madhu (Dileesh Pothan).</p>
+
+        <div class="info-card">
+            <div><b>Film:</b> Oru Durooha Saahacharytahil</div>
+            <div><b>Director:</b> Ratheesh Balakrishnan Poduval</div>
+            <div><b>Cast:</b> Kunchacko Boban, Dileesh Pothan, Sajin Gopu</div>
+            <div><b>Runtime:</b> 135 minutes</div>
+        </div>
+    </main>
+
+    <aside>
+        <div style="font-family: Arial; font-weight: bold; text-transform: uppercase; border-bottom: 2px solid #333; margin-bottom: 15px; font-size: 14px;">Most Popular</div>
+        <div style="font-size: 15px; font-weight: bold; margin-bottom: 15px;">1. Aadujeevitham: Survival drama gripping Kerala</div>
+        <div style="font-size: 15px; font-weight: bold; margin-bottom: 15px;">2. Why Malayalam cinema is dominating in 2026</div>
+    </aside>
+</div>
+
+<script>
+    const videoContainer = document.getElementById('video-container');
+    const video = document.getElementById('article-video');
+
+    // 1. Detect when video is out of view
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            // Logic: If NOT in view AND video is currently playing
+            if (!entry.isIntersecting && !video.paused && !video.ended) {
+                videoContainer.classList.add('floating');
+            } else {
+                videoContainer.classList.remove('floating');
+            }
+        });
+    }, { threshold: 0 });
+
+    observer.observe(videoContainer);
+
+    // 2. Snap back if user pauses while it is floating
+    video.addEventListener('pause', () => {
+        if (videoContainer.classList.contains('floating')) {
+            videoContainer.classList.remove('floating');
+        }
+    });
+</script>
+
+</body>
+</html>
