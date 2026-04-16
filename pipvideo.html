@@ -83,7 +83,7 @@
 <script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
-    let player;
+   let player;
     let isPlaying = false;
 
     // 1. Initialize YouTube Player
@@ -91,25 +91,31 @@
         player = new YT.Player('player', {
             height: '100%',
             width: '100%',
-            videoId: '-3RELj9UNyg', // Your Video ID
+            videoId: '-3RELj9UNyg', 
             playerVars: {
-                'start': 191, // Start at 191 seconds as requested
+                'start': 191,
                 'enablejsapi': 1,
                 'modestbranding': 1,
-                'rel': 0
+                'rel': 0,
+                // Automatically detect origin to fix "not loading" errors
+                'origin': window.location.origin 
             },
             events: {
-                'onStateChange': onPlayerStateChange
+                'onStateChange': onPlayerStateChange,
+                'onError': onPlayerError // Added error handling to help you debug
             }
         });
     }
 
-    // 2. Track Player State (Playing/Paused)
+    function onPlayerError(e) {
+        console.error("YouTube API Error code:", e.data);
+        if(e.data == 150 || e.data == 101) {
+            alert("This video cannot be embedded here due to YouTube owner restrictions or invalid origin.");
+        }
+    }
+
     function onPlayerStateChange(event) {
-        // YT.PlayerState.PLAYING is 1
-        isPlaying = (event.data === 1);
-        
-        // Snap back to article if paused while floating
+        isPlaying = (event.data === YT.PlayerState.PLAYING);
         if (!isPlaying) {
             document.getElementById('video-container').classList.remove('floating');
         }
@@ -119,7 +125,6 @@
     const videoContainer = document.getElementById('video-container');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            // Logic: If NOT in view AND video is currently playing
             if (!entry.isIntersecting && isPlaying) {
                 videoContainer.classList.add('floating');
             } else {
@@ -128,6 +133,7 @@
         });
     }, { threshold: 0 });
 
+    observer.observe(videoContainer);
     observer.observe(videoContainer);
 </script>
 
